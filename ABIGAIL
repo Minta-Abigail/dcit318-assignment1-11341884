@@ -1,0 +1,152 @@
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        while (true)
+        {
+            Console.WriteLine("Select an application to run:");
+            Console.WriteLine("1. Grade Calculator");
+            Console.WriteLine("2. Ticket Price Calculator");
+            Console.WriteLine("3. Triangle Type Identifier");
+            Console.WriteLine("4. Exit");
+            Console.Write("Enter your choice (1-4): ");
+
+            string choice = Console.ReadLine();
+
+            switch (choice)
+            {
+                case "1":
+                    GradeCalculator();
+                    break;
+                case "2":
+                    TicketPriceCalculator();
+                    break;
+                case "3":
+                    TriangleTypeIdentifier();
+                    break;
+                case "4":
+                    Console.WriteLine("Exiting the program. Goodbye!");
+                    return;
+                default:
+                    Console.WriteLine("Invalid choice. Please try again.");
+                    break;
+            }
+
+            Console.WriteLine("\nPress any key to continue...");
+            Console.ReadKey();
+            Console.Clear();
+        }
+    }
+
+    static void GradeCalculator()
+    {
+        Console.WriteLine("\n--- Grade Calculator ---");
+        Console.Write("Enter a numerical grade (0-100): ");
+        
+        if (int.TryParse(Console.ReadLine(), out int grade))
+        {
+            if (grade >= 0 && grade <= 100)
+            {
+                string letterGrade;
+                
+                if (grade >= 90)
+                    letterGrade = "A";
+                else if (grade >= 80)
+                    letterGrade = "B";
+                else if (grade >= 70)
+                    letterGrade = "C";
+                else if (grade >= 60)
+                    letterGrade = "D";
+                else
+                    letterGrade = "F";
+                
+                Console.WriteLine($"Letter grade: {letterGrade}");
+            }
+            else
+            {
+                Console.WriteLine("Grade must be between 0 and 100.");
+            }
+        }
+        else
+        {
+            Console.WriteLine("Invalid input. Please enter a number.");
+        }
+    }
+
+    static void TicketPriceCalculator()
+    {
+        Console.WriteLine("\n--- Ticket Price Calculator ---");
+        Console.Write("Enter your age: ");
+        
+        if (int.TryParse(Console.ReadLine(), out int age))
+        {
+            if (age >= 0)
+            {
+                const double regularPrice = 10.0;
+                const double discountedPrice = 7.0;
+                
+                double price = (age <= 12 || age >= 65) ? discountedPrice : regularPrice;
+                
+                Console.WriteLine($"Ticket price: GHC{price}");
+            }
+            else
+            {
+                Console.WriteLine("Age cannot be negative.");
+            }
+        }
+        else
+        {
+            Console.WriteLine("Invalid input. Please enter a number.");
+        }
+    }
+
+    static void TriangleTypeIdentifier()
+    {
+        Console.WriteLine("\n--- Triangle Type Identifier ---");
+        Console.WriteLine("Enter the lengths of the three sides of the triangle:");
+        
+        Console.Write("Side 1: ");
+        if (!double.TryParse(Console.ReadLine(), out double side1) || side1 <= 0)
+        {
+            Console.WriteLine("Invalid input for Side 1. Must be a positive number.");
+            return;
+        }
+        
+        Console.Write("Side 2: ");
+        if (!double.TryParse(Console.ReadLine(), out double side2) || side2 <= 0)
+        {
+            Console.WriteLine("Invalid input for Side 2. Must be a positive number.");
+            return;
+        }
+        
+        Console.Write("Side 3: ");
+        if (!double.TryParse(Console.ReadLine(), out double side3) || side3 <= 0)
+        {
+            Console.WriteLine("Invalid input for Side 3. Must be a positive number.");
+            return;
+        }
+        
+        // Check if it's a valid triangle
+        if (side1 + side2 > side3 && side1 + side3 > side2 && side2 + side3 > side1)
+        {
+            if (side1 == side2 && side2 == side3)
+            {
+                Console.WriteLine("Triangle type: Equilateral");
+            }
+            else if (side1 == side2 || side1 == side3 || side2 == side3)
+            {
+                Console.WriteLine("Triangle type: Isosceles");
+            }
+            else
+            {
+                Console.WriteLine("Triangle type: Scalene");
+            }
+        }
+        else
+        {
+            Console.WriteLine("The given sides do not form a valid triangle.");
+        }
+    }
+}
